@@ -1,0 +1,151 @@
+model,fold,metric,score
+Dummy (majority),0,balanced_accuracy,0.5
+Dummy (majority),1,balanced_accuracy,0.5
+Dummy (majority),2,balanced_accuracy,0.5
+Dummy (majority),3,balanced_accuracy,0.5
+Dummy (majority),4,balanced_accuracy,0.5
+Dummy (majority),5,balanced_accuracy,0.5
+Dummy (majority),6,balanced_accuracy,0.5
+Dummy (majority),7,balanced_accuracy,0.5
+Dummy (majority),8,balanced_accuracy,0.5
+Dummy (majority),9,balanced_accuracy,0.5
+Dummy (majority),10,balanced_accuracy,0.5
+Dummy (majority),11,balanced_accuracy,0.5
+Dummy (majority),12,balanced_accuracy,0.5
+Dummy (majority),13,balanced_accuracy,0.5
+Dummy (majority),14,balanced_accuracy,0.5
+Dummy (majority),0,roc_auc,0.5
+Dummy (majority),1,roc_auc,0.5
+Dummy (majority),2,roc_auc,0.5
+Dummy (majority),3,roc_auc,0.5
+Dummy (majority),4,roc_auc,0.5
+Dummy (majority),5,roc_auc,0.5
+Dummy (majority),6,roc_auc,0.5
+Dummy (majority),7,roc_auc,0.5
+Dummy (majority),8,roc_auc,0.5
+Dummy (majority),9,roc_auc,0.5
+Dummy (majority),10,roc_auc,0.5
+Dummy (majority),11,roc_auc,0.5
+Dummy (majority),12,roc_auc,0.5
+Dummy (majority),13,roc_auc,0.5
+Dummy (majority),14,roc_auc,0.5
+ESR1 probe only,0,balanced_accuracy,0.6785714285714286
+ESR1 probe only,1,balanced_accuracy,0.75
+ESR1 probe only,2,balanced_accuracy,0.7417582417582418
+ESR1 probe only,3,balanced_accuracy,0.8516483516483516
+ESR1 probe only,4,balanced_accuracy,0.7087912087912087
+ESR1 probe only,5,balanced_accuracy,0.6428571428571428
+ESR1 probe only,6,balanced_accuracy,0.6785714285714286
+ESR1 probe only,7,balanced_accuracy,0.7417582417582418
+ESR1 probe only,8,balanced_accuracy,0.7472527472527473
+ESR1 probe only,9,balanced_accuracy,0.8571428571428572
+ESR1 probe only,10,balanced_accuracy,0.6071428571428572
+ESR1 probe only,11,balanced_accuracy,0.7738095238095238
+ESR1 probe only,12,balanced_accuracy,0.8901098901098901
+ESR1 probe only,13,balanced_accuracy,0.7417582417582418
+ESR1 probe only,14,balanced_accuracy,0.6758241758241759
+ESR1 probe only,0,roc_auc,0.7857142857142857
+ESR1 probe only,1,roc_auc,0.8214285714285714
+ESR1 probe only,2,roc_auc,0.6923076923076924
+ESR1 probe only,3,roc_auc,0.868131868131868
+ESR1 probe only,4,roc_auc,0.7582417582417583
+ESR1 probe only,5,roc_auc,0.6836734693877551
+ESR1 probe only,6,roc_auc,0.761904761904762
+ESR1 probe only,7,roc_auc,0.8131868131868132
+ESR1 probe only,8,roc_auc,0.7912087912087913
+ESR1 probe only,9,roc_auc,0.9230769230769231
+ESR1 probe only,10,roc_auc,0.7040816326530612
+ESR1 probe only,11,roc_auc,0.75
+ESR1 probe only,12,roc_auc,0.8901098901098902
+ESR1 probe only,13,roc_auc,0.8351648351648352
+ESR1 probe only,14,roc_auc,0.8461538461538461
+LogReg,0,balanced_accuracy,0.8214285714285714
+LogReg,1,balanced_accuracy,0.8452380952380952
+LogReg,2,balanced_accuracy,0.8131868131868132
+LogReg,3,balanced_accuracy,0.8516483516483516
+LogReg,4,balanced_accuracy,0.7032967032967032
+LogReg,5,balanced_accuracy,0.7857142857142857
+LogReg,6,balanced_accuracy,0.7261904761904762
+LogReg,7,balanced_accuracy,0.8846153846153846
+LogReg,8,balanced_accuracy,0.8901098901098901
+LogReg,9,balanced_accuracy,0.8571428571428572
+LogReg,10,balanced_accuracy,0.6428571428571428
+LogReg,11,balanced_accuracy,0.6904761904761905
+LogReg,12,balanced_accuracy,0.8186813186813187
+LogReg,13,balanced_accuracy,0.7087912087912087
+LogReg,14,balanced_accuracy,0.8131868131868132
+LogReg,0,roc_auc,0.8367346938775511
+LogReg,1,roc_auc,0.7261904761904763
+LogReg,2,roc_auc,0.8461538461538461
+LogReg,3,roc_auc,0.7912087912087912
+LogReg,4,roc_auc,0.8351648351648352
+LogReg,5,roc_auc,0.7755102040816326
+LogReg,6,roc_auc,0.7142857142857143
+LogReg,7,roc_auc,0.8571428571428572
+LogReg,8,roc_auc,0.8681318681318682
+LogReg,9,roc_auc,0.8901098901098902
+LogReg,10,roc_auc,0.7040816326530612
+LogReg,11,roc_auc,0.7857142857142857
+LogReg,12,roc_auc,0.967032967032967
+LogReg,13,roc_auc,0.8351648351648351
+LogReg,14,roc_auc,0.8241758241758241
+Linear SVM,0,balanced_accuracy,0.8214285714285714
+Linear SVM,1,balanced_accuracy,0.7619047619047619
+Linear SVM,2,balanced_accuracy,0.8131868131868132
+Linear SVM,3,balanced_accuracy,0.8516483516483516
+Linear SVM,4,balanced_accuracy,0.7417582417582418
+Linear SVM,5,balanced_accuracy,0.7857142857142857
+Linear SVM,6,balanced_accuracy,0.7261904761904762
+Linear SVM,7,balanced_accuracy,0.8846153846153846
+Linear SVM,8,balanced_accuracy,0.8901098901098901
+Linear SVM,9,balanced_accuracy,0.6428571428571428
+Linear SVM,10,balanced_accuracy,0.6785714285714286
+Linear SVM,11,balanced_accuracy,0.6904761904761905
+Linear SVM,12,balanced_accuracy,0.9285714285714286
+Linear SVM,13,balanced_accuracy,0.8516483516483516
+Linear SVM,14,balanced_accuracy,0.8846153846153846
+Linear SVM,0,roc_auc,0.9081632653061225
+Linear SVM,1,roc_auc,0.761904761904762
+Linear SVM,2,roc_auc,0.8571428571428572
+Linear SVM,3,roc_auc,0.8021978021978022
+Linear SVM,4,roc_auc,0.7802197802197801
+Linear SVM,5,roc_auc,0.7959183673469388
+Linear SVM,6,roc_auc,0.7142857142857143
+Linear SVM,7,roc_auc,0.8351648351648352
+Linear SVM,8,roc_auc,0.9010989010989011
+Linear SVM,9,roc_auc,0.7582417582417582
+Linear SVM,10,roc_auc,0.7448979591836735
+Linear SVM,11,roc_auc,0.8214285714285714
+Linear SVM,12,roc_auc,0.989010989010989
+Linear SVM,13,roc_auc,0.8241758241758241
+Linear SVM,14,roc_auc,0.8241758241758242
+Random forest,0,balanced_accuracy,0.7142857142857142
+Random forest,1,balanced_accuracy,0.7619047619047619
+Random forest,2,balanced_accuracy,0.7417582417582418
+Random forest,3,balanced_accuracy,0.7802197802197802
+Random forest,4,balanced_accuracy,0.7802197802197802
+Random forest,5,balanced_accuracy,0.7142857142857143
+Random forest,6,balanced_accuracy,0.6785714285714286
+Random forest,7,balanced_accuracy,0.8516483516483516
+Random forest,8,balanced_accuracy,0.8186813186813187
+Random forest,9,balanced_accuracy,0.6428571428571428
+Random forest,10,balanced_accuracy,0.7142857142857142
+Random forest,11,balanced_accuracy,0.7619047619047619
+Random forest,12,balanced_accuracy,0.6428571428571428
+Random forest,13,balanced_accuracy,0.7857142857142857
+Random forest,14,balanced_accuracy,0.7417582417582418
+Random forest,0,roc_auc,0.8775510204081632
+Random forest,1,roc_auc,0.7380952380952381
+Random forest,2,roc_auc,0.8791208791208791
+Random forest,3,roc_auc,0.8351648351648352
+Random forest,4,roc_auc,0.8021978021978022
+Random forest,5,roc_auc,0.8163265306122449
+Random forest,6,roc_auc,0.6904761904761905
+Random forest,7,roc_auc,0.868131868131868
+Random forest,8,roc_auc,0.9010989010989011
+Random forest,9,roc_auc,0.9285714285714286
+Random forest,10,roc_auc,0.7244897959183674
+Random forest,11,roc_auc,0.8095238095238095
+Random forest,12,roc_auc,0.989010989010989
+Random forest,13,roc_auc,0.901098901098901
+Random forest,14,roc_auc,0.8131868131868132
