@@ -90,3 +90,41 @@ top-25 of all three methods.
 - The two cohorts differ clinically (GSE42568 includes node-positive tumours).
 - Per-dataset z-scoring uses unlabelled external data.
 - Feature importance indicates predictive signal only and does not imply biological causality.
+
+
+## 10. External test results (GSE7390, n=198, run once on 28 Dec 2026)
+
+Hyperparameters were chosen by inner CV on the training set (LogReg: C=0.001, k=500;
+Linear SVM: C=0.001, k=500; random forest: min_samples_leaf=3, k=100). No setting was
+changed after seeing these results. Full output: results/external_test_results.csv.
+
+| Model | Balanced accuracy (95% bootstrap CI) | ROC-AUC (95% bootstrap CI) | Sensitivity (ER+) | Specificity (ER-) |
+|---|---|---|---|---|
+| Logistic regression | 0.785 (0.716-0.841) | 0.851 (0.785-0.902) | 0.836 | 0.734 |
+| Linear SVM | 0.763 (0.691-0.823) | 0.834 (0.766-0.888) | 0.791 | 0.734 |
+| Random forest | 0.792 (0.727-0.851) | 0.860 (0.798-0.910) | 0.896 | 0.688 |
+| ESR1 probe only (205225_at) | 0.861 (0.803-0.914) | 0.901 (0.845-0.952) | 0.925 | 0.797 |
+
+Observations:
+- External balanced accuracy of the full models (0.76-0.79) is close to the CV estimate (about 0.79),
+  and external AUC (0.83-0.86) is slightly higher than CV AUC (about 0.82).
+- The single-probe ESR1 baseline scored higher than all three full models on both metrics.
+  The bootstrap intervals overlap, so this has not yet been tested formally (see Section 11).
+- Results with and without the nine ESR1 probes were identical for logistic regression and the
+  random forest. This is consistent with those models never selecting an ESR1 probe,
+  which is checked in Section 11.
+- Specificity (0.69-0.73) is lower than sensitivity for all full models.
+
+Notes on interpretation:
+- The bootstrap intervals reflect only the finite size of the test set; they do not include
+  variability from retraining on a different training sample, so they are optimistic.
+- The ESR1 baseline was specified before the external test and was not tuned, but its external
+  AUC (about 0.90) had been seen earlier in a diagnostic (Section 8).
+- A possible explanation for the baseline outperforming the full models is that genes ranked
+  highly in GSE42568 transfer less well than ESR1. This is a hypothesis and has not been tested.
+
+## 11. Exploratory analyses after the external test (post hoc, not pre-specified)
+Analyses in this section were added after seeing the external results and are exploratory.
+- Paired bootstrap of the ESR1-baseline minus full-model difference on the external set.
+- Check of which probes the models selected, including the rank of each ESR1 probe.
+[Results to be added]
