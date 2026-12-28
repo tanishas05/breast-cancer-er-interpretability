@@ -1,21 +1,92 @@
-Training set: GSE42568, 101 tumours (67 ER+, 34 ER−). Normals and the 3 unlabelled tumours are excluded.
-External test set: GSE7390, 198 tumours, used only once at the end, with no tuning on it.
-Features: the 22,277 shared probes. Choosing probes by ID uses no expression values, so it isn't leakage.
-Normalisation: convert each sample's values to within-sample ranks. This uses only that sample's own values, so nothing leaks between train and test, and it removes the scale difference.
-Metrics: balanced accuracy and ROC-AUC, with repeated stratified CV.
-Ablation: with and without all ESR1 probes, found by gene symbol in the platform annotation.
+# Study Design and Decision Log
+
+**Project:** Interpretable machine learning for ER status prediction from breast cancer gene expression
+**Last updated:** 28 Dec 2026
+
+## 1. Research question
+Can a model trained on one breast cancer cohort predict ER status from gene expression,
+and are the genes driving its predictions consistent across resampled training sets?
+
+## 2. Data
+| Role | Dataset | Platform | Samples used |
+|---|---|---|---|
+| Training | GSE42568 | Affymetrix HG-U133 Plus 2.0 (GPL570) | 101 tumours (67 ER+, 34 ER-) |
+| External test | GSE7390 | Affymetrix HG-U133A (GPL96) | 198 tumours (134 ER+, 64 ER-) |
+
+- GSE42568: 17 normal samples and 3 tumours without an ER label were excluded.
+- Features: the 22,277 probes present on both platforms. Selecting probes by ID uses no expression values.
+- Labels are clinical ER status as recorded in each GEO series.
+- GSE2034 was considered and rejected as the external set because it has no ER status in its GEO metadata.
+
+## 3. Preprocessing
+1. Within-sample rank transformation (each sample uses only its own values).
+2. Per-gene z-scoring. Inside cross-validation the scaler is fitted on the training fold only.
+   For the external set, genes are z-scored using the external set's own unlabelled mean and
+   standard deviation. This is transductive and is disclosed as such.
+3. Feature selection (top-k by ANOVA F-statistic) is performed inside each training fold.
+
+Rationale: PCA on raw values separated the two datasets almost completely (PC1 = 69%).
+Ranking alone reduced this (PC1 = 29%) but the datasets stayed separated.
+Adding per-dataset gene z-scoring made the datasets overlap while ER separation remained visible
+(figures/pca_normalisation_check.png, figures/pca_batch_check.png). No labels were used to choose this.
+
+## 4. Models and validation
+- Models: logistic regression (L2), linear SVM, random forest, plus a single-probe ESR1 baseline (205225_at) and a majority-class dummy.
+- Nested CV: outer 5-fold stratified, repeated 3 times (same splits for every model); inner 3-fold stratified for hyperparameter selection.
+- Metrics: balanced accuracy and ROC-AUC. Hyperparameter grids were fixed before any results were seen.
+
+## 5. Results so far (training set only, 15 outer folds)
+| Model | Balanced accuracy | ROC-AUC |
+|---|---|---|
+| Dummy | 0.500 | 0.500 |
+| ESR1 probe only | 0.739 | 0.795 |
+| Logistic regression | 0.790 | 0.817 |
+| Linear SVM | 0.797 | 0.821 |
+| Random forest | 0.742 | 0.838 |
+
+Differences between models are smaller than fold-to-fold variation (SD about 0.06-0.08),
+so no model is claimed to be best.
+
+**ESR1 ablation** (all 9 ESR1 probes removed, identical folds): changes in mean score ranged from
+-0.003 to +0.005, within noise. Other genes carry equivalent information in this dataset.
+
+**Feature stability** (100 stratified subsamples at 80%, top-20 genes per run):
+| Method | Mean pairwise Jaccard | Probes in top-20 in >=50% of runs |
+|---|---|---|
+| Logistic regression coefficients | 0.102 | 2 |
+| Univariate F-test | 0.253 | 10 |
+| SHAP on random forest | 0.143 | 6 |
+
+Removing ESR1 did not change stability in any method. Only TLE4 and HERC5 appeared in the saved
+top-25 of all three methods.
+
+## 6. Decisions and rationale
+| Decision | Reason |
+|---|---|
+| Dropped GSE2034 as external set | No ER labels. An ESR1-threshold proxy reached balanced accuracy 0.749 on GSE42568, too noisy and circular for the ESR1 ablation. |
+| Chose GSE7390 | Clinical ER labels, same platform family, class balance similar to training (68% vs 66% ER+). |
+| Added per-dataset gene z-scoring | Ranking alone left the datasets separated in PCA. |
+| Compared against ESR1-only baseline | Shows what the full 22k-gene models add. |
+| Random forest for SHAP | SHAP on a standardised linear model would mostly duplicate its coefficients. |
+
+## 7. External test protocol (specified before running on GSE7390)
+1. Hyperparameters are chosen by inner CV on the full 101-sample training set only.
+2. The external set is preprocessed as in Section 3.
+3. The external test is run once. Reported: balanced accuracy, ROC-AUC, confusion matrix.
+4. Results are reported as obtained. No model, setting or preprocessing step is changed afterwards.
 
 
+## 8. Diagnostics already inspected
+- External per-gene AUCs of 8 predefined marker genes (ESR1, GATA3, XBP1, TFF1, FOXA1, PGR, MLPH, ERBB2)
+  were inspected (results/er_marker_aucs.csv). No model or setting was changed in response.
+- Training AUCs for these markers were generally lower than external AUCs. This is consistent with
+  noisier labels or sample quality in GSE42568 but has not been established.
 
-Cross-validated scores were similar with and without ESR1 (ablation).
-Top-20 lists from logistic regression coefficients were unstable (Jaccard 0.10), and F-test rankings were more stable but still modest (0.25).
-Textbook ER genes were absent from the top lists, which is why we ran the marker check.
-
-External per-gene AUCs of 8 predefined marker genes were inspected as a diagnostic; no model or hyperparameter was changed in response.
-
-
-
-The three models and their hyperparameters will be chosen by inner CV on the full training set only.
-Each external sample is rank-normalised, and genes are then z-scored using the external set's own mean and standard deviation (this uses its unlabelled values, so it's transductive).
-The external test runs once, reporting balanced accuracy, ROC-AUC and the confusion matrix. Whatever we see will be reported, even if it's much lower than the CV numbers.
-Your prediction, in a sentence or two: will external performance be higher or lower than the training CV, and why? The marker AUCs suggested the external labels may be cleaner, but that is only a hint.
+## 9. Limitations
+- Only 34 ER- training samples; single-fold estimates are noisy.
+- CV folds and stability subsamples overlap, so reported spreads understate uncertainty
+  and stability is overstated relative to new cohorts.
+- SHAP is computed on about 21 held-out samples per subsample, which adds noise.
+- The two cohorts differ clinically (GSE42568 includes node-positive tumours).
+- Per-dataset z-scoring uses unlabelled external data.
+- Feature importance indicates predictive signal only and does not imply biological causality.
