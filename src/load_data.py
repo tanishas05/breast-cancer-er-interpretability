@@ -1,7 +1,7 @@
 import os
 import GEOparse
 
-for name in ["GSE42568", "GSE2034"]:
+for name in ["GSE42568", "GSE7390"]:
     if os.path.exists(f"data/{name}_expr.pkl"):
         print(name, "already saved, skipping")
         continue
