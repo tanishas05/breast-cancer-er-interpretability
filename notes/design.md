@@ -127,4 +127,24 @@ Notes on interpretation:
 Analyses in this section were added after seeing the external results and are exploratory.
 - Paired bootstrap of the ESR1-baseline minus full-model difference on the external set.
 - Check of which probes the models selected, including the rank of each ESR1 probe.
-[Results to be added]
+
+### Results of post hoc analyses (28 Dec 2026)
+
+**Correction to Section 10.** The identical results with and without ESR1 probes were
+initially attributed to the models never selecting an ESR1 probe. This holds only for the
+random forest (k=100). Two ESR1 probes rank within the top 500 training probes by F-statistic
+(215552_s_at, rank 105; 205225_at, rank 131) and were therefore available to logistic
+regression and the SVM (k=500). Removing them changed external scores by <=0.004, so the
+information is redundant across genes. ESR1 ranks 131st at best in GSE42568; the strongest probes
+there were SMCO4, LYN, PLCG2, LYN (second probe) and SIRPA.
+
+**Paired bootstrap (external set, 2000 resamples, baseline minus model).**
+Balanced accuracy: LogReg +0.077 (0.026 to 0.128), SVM +0.099 (0.043 to 0.156),
+random forest +0.070 (0.019 to 0.126). ROC-AUC: LogReg +0.051 (0.004 to 0.102),
+SVM +0.068 (0.015 to 0.122), random forest +0.043 (-0.003 to 0.092).
+Intervals reflect test-set sampling only, and no correction was applied for six comparisons.
+(results/exploratory_paired_bootstrap.csv)
+
+**Hypothesis (untested):** genes selected by F-statistic from 101 samples may overstate their
+discriminative power in the training cohort, whereas the prior-knowledge marker ESR1 is not
+subject to this selection effect.
