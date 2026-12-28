@@ -1,0 +1,7 @@
+model,metric,mean_diff_baseline_minus_model,ci_low,ci_high,share_of_resamples_baseline_better
+LogReg,balanced_accuracy,0.077,0.026,0.128,1.0
+LogReg,roc_auc,0.051,0.004,0.102,0.986
+Linear SVM,balanced_accuracy,0.099,0.043,0.156,1.0
+Linear SVM,roc_auc,0.068,0.015,0.122,0.998
+Random forest,balanced_accuracy,0.07,0.019,0.126,0.994
+Random forest,roc_auc,0.043,-0.003,0.092,0.965
